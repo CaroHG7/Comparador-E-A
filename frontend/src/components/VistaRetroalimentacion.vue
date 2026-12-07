@@ -13,25 +13,51 @@ const res = computed(() => store.resultadoComparacion)
       <h3>Resumen general</h3>
       <div class="grid-metricas">
         <div class="pill-metrica">
-          <span>Similitud Mixta Global (S_mixta):</span>
+          <div class="info-metrica">
+            <span>
+              Similitud Mixta Global:<br />
+              <small class="desc-metrica">
+                Balance entre significado y estructura de ambos diagramas.
+              </small>
+            </span>
+          </div>
           <strong>{{ res.metricas.porcentaje_global }}%</strong>
         </div>
+
         <div class="pill-metrica">
-          <span>Similitud Semántica (S_sem):</span>
+          <div class="info-metrica">
+            <span>
+              Similitud Semántica:<br />
+              <small class="desc-metrica">
+                Coincidencia conceptual en nombres y significado.
+              </small>
+            </span>
+          </div>
           <strong>{{ Math.round(res.metricas.similitud_semantica * 100) }}%</strong>
         </div>
+
         <div class="pill-metrica">
-          <span>Similitud Estructural (S_est):</span>
+          <div class="info-metrica">
+            <span>
+              Similitud Estructural:<br />
+              <small class="desc-metrica">
+                Coincidencia en conexiones, cardinalidades y llaves.
+              </small>
+            </span>
+          </div>
           <strong>{{ Math.round(res.metricas.similitud_estructural * 100) }}%</strong>
         </div>
+
         <div class="pill-metrica">
           <span>Entidades emparejadas:</span>
           <strong>{{ res.correspondencias.entidades.length }}</strong>
         </div>
+
         <div class="pill-metrica">
           <span>Asociaciones emparejadas:</span>
           <strong>{{ res.correspondencias.asociaciones.length }}</strong>
         </div>
+
         <div class="pill-metrica">
           <span>Divergencias detectadas:</span>
           <strong>
@@ -50,10 +76,10 @@ const res = computed(() => store.resultadoComparacion)
         <h4>Correspondencias principales</h4>
         <ul>
           <li v-for="(e, i) in res.correspondencias.entidades" :key="'ce' + i">
-            Entidad <strong>{{ e.entidad_a.nombre }}</strong> ↔ <strong>{{ e.entidad_b.nombre }}</strong> ({{ e.metricas.criterio_sem_01 }})
+            Entidad <strong>{{ e.entidad_a.nombre }}</strong> ↔ <strong>{{ e.entidad_b.nombre }}</strong>
           </li>
           <li v-for="(r, i) in res.correspondencias.asociaciones" :key="'cr' + i">
-            Asociación <strong>{{ r.asociacion_a.nombre }}</strong> ↔ <strong>{{ r.asociacion_b.nombre }}</strong> ({{ r.criterio }})
+            Asociación <strong>{{ r.asociacion_a.nombre }}</strong> ↔ <strong>{{ r.asociacion_b.nombre }}</strong> 
           </li>
         </ul>
       </div>
@@ -62,10 +88,10 @@ const res = computed(() => store.resultadoComparacion)
         <h4>Divergencias principales</h4>
         <ul>
           <li v-for="(d, i) in res.divergencias.estructurales.slice(0, 6)" :key="'de' + i">
-            <strong>[{{ d.regla }}]</strong> {{ d.mensaje }}
+            {{ d.mensaje }}
           </li>
           <li v-for="(s, i) in res.divergencias.semanticas" :key="'ds' + i">
-            <strong>[{{ s.regla }}]</strong> {{ s.mensaje }}
+            {{ s.mensaje }}
           </li>
         </ul>
       </div>
@@ -73,8 +99,15 @@ const res = computed(() => store.resultadoComparacion)
 
     <section class="caja-retro conclusion">
       <h4>Conclusión</h4>
-      <p>{{ res.resumen_explicativo }}</p>
+      <p>
+        {{
+          res.resumen_explicativo
+            ?.replace(/\s*\(S_sem\)/g, '')
+            .replace(/\s*\(S_est\)/g, '')
+        }}
+      </p>
     </section>
+
 
     <div class="barra-navegacion-retro">
       <div class="botones-izq">
